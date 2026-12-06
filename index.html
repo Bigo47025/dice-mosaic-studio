@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice Mosaic Studio</title>
+  <meta name="description" content="Turn any photo into a dice mosaic in your browser: live preview, dice counts, finished size, rough cost, and a downloadable CSV grid.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Runs entirely in your browser · your photo never leaves your device</p>
+      <h1>Dice Mosaic Studio</h1>
+      <p class="lede">Pick a photo, choose a grid, and see every die face. Get counts, the finished size, a rough cost and a CSV you can build from.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="panel" aria-label="Controls">
+      <h2>1. Photo</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <span><strong>Choose a photo</strong> or drop one here</span>
+      </label>
+      <div class="samples" id="samples">
+        <span>Or try a sample:</span>
+        <button type="button" data-src="samples/sample_alien.png">Cowboy alien</button>
+        <button type="button" data-src="samples/sample_planet.png">Ringed planet</button>
+        <button type="button" data-src="samples/sample_mesa.png">Desert sunset</button>
+        <button type="button" data-src="samples/gta6_reference_crop.png">GTA VI fan crop</button>
+      </div>
+
+      <h2>2. Grid</h2>
+      <label class="row"><span>Columns <b id="colsOut">60</b></span>
+        <input type="range" id="cols" min="20" max="160" value="60"></label>
+      <p class="hint" id="gridInfo"></p>
+
+      <label class="row"><span>Die size</span>
+        <select id="dieMm"><option value="12">12 mm</option><option value="16">16 mm</option></select></label>
+
+      <label class="row"><span>Mode</span>
+        <select id="mode">
+          <option value="bw12">bw12: black and white dice, 12 tones</option>
+          <option value="black6">black6: black dice only, 6 tones</option>
+        </select></label>
+
+      <label class="row"><span>Detail boost <b id="contrastOut">35</b>%</span>
+        <input type="range" id="contrast" min="0" max="100" value="35"></label>
+      <label class="check"><input type="checkbox" id="invert"> Invert tones</label>
+
+      <h2>3. Download</h2>
+      <div class="buttons">
+        <button type="button" id="dlCsv" class="primary">Grid CSV</button>
+        <button type="button" id="dlPng">Preview PNG</button>
+      </div>
+    </aside>
+
+    <section class="stage" aria-label="Preview">
+      <div class="canvaswrap"><canvas id="preview" width="600" height="600" aria-label="Dice mosaic preview"></canvas></div>
+      <p class="empty" id="empty">Choose a photo or a sample to begin.</p>
+    </section>
+  </main>
+
+  <section class="wrap results" id="results" hidden>
+    <div class="cards">
+      <article class="card"><h3>Total dice</h3><p class="big" id="sTotal">0</p><p class="sub" id="sSplit"></p></article>
+      <article class="card"><h3>Finished size (dice only)</h3><p class="big" id="sSize">0</p><p class="sub" id="sSizeCm"></p></article>
+      <article class="card"><h3>With 1/16 in gaps</h3><p class="big" id="sGap">0</p><p class="sub" id="sGapCm"></p></article>
+    </div>
+
+    <div class="two">
+      <article class="card">
+        <h3>Face counts</h3>
+        <table id="countTable"></table>
+        <p class="sub">B# is a black die showing # pips. W# is a white die showing # pips. The 3% spares column covers breakage.</p>
+      </article>
+      <article class="card">
+        <h3>Rough cost estimate</h3>
+        <table id="costTable"></table>
+        <p class="sub" id="matLine"></p>
+        <p class="warn">These are estimates, not quotes. They are based on listings checked in December 2026. Prices change, and shipping and tax are extra. Includes 3% spare dice.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <p>Part of a family of dice projects: see <a href="https://github.com/Bigo47025/gta6-dice-mosaic">gta6-dice-mosaic</a> for the Python version with a printable 106-page blueprint. <a href="https://github.com/Bigo47025/dice-mosaic-studio">Source code</a> · MIT license.</p>
+    <p>The GTA VI sample is a small fan crop. Grand Theft Auto and GTA VI art belong to Rockstar Games. Other samples are original drawings.</p>
+  </footer>
+
+  <script src="mosaic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
